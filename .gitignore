@@ -1,0 +1,7 @@
+node_modules/
+shared/
+config.json
+.note.txt
+localdrop.log
+LocalDrop.old.exe
+LocalDrop.previous.exe

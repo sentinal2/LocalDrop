@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a84ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LocalDrop">
+  <title>LocalDrop</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Access code gate (shown when the key is missing or wrong) -->
+  <div id="gate" class="gate" hidden>
+    <div class="gatecard">
+      <img src="/icon.png" alt="LocalDrop">
+      <h1>LocalDrop</h1>
+      <p>Enter the access code shown on your computer.</p>
+      <input id="gateInput" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+      <button id="gateBtn" type="button">Connect</button>
+      <p id="gateError"></p>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <header class="top">
+      <img class="logo" src="/icon.png" alt="">
+      <h1>LocalDrop</h1>
+      <span class="conn"><i id="connDot" class="dot"></i><span id="connLabel">…</span></span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Send to this computer</h2>
+        <div class="btnrow">
+          <button class="btn primary" id="pickMedia" type="button">Photos &amp; Videos</button>
+          <button class="btn" id="pickAny" type="button">Browse Files</button>
+        </div>
+        <input type="file" id="mediaPick" accept="image/*,video/*" multiple hidden>
+        <input type="file" id="anyPick" multiple hidden>
+        <div id="dropzone" class="dropzone">Drag &amp; drop files here — or paste with Ctrl+V</div>
+        <ul id="progress"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Shared clipboard</h2>
+        <textarea id="note" rows="3" placeholder="Type text or a link, then press Send…"></textarea>
+        <div class="noterow">
+          <button class="linkbtn" id="noteSend" type="button">Send</button>
+          <span id="noteState" role="status"></span>
+          <button class="linkbtn" id="noteClear" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="filesTitle">On the computer <span id="count" class="count"></span></h2>
+        <ul id="files" class="files"></ul>
+        <div class="filesrow" id="filesRow" hidden>
+          <button class="linkbtn" id="filesClear" type="button">Clear all</button>
+        </div>
+        <p id="empty" class="empty" hidden>No files yet — send something 👋</p>
+      </section>
+
+      <section class="card" id="connectCard" hidden>
+        <h2>Connect a phone or tablet</h2>
+        <div class="qrwrap"><div id="qrcode" class="qrbox"></div></div>
+        <p class="muted">Scan with the iPhone/iPad camera, or open this link there:</p>
+        <div class="urlrow">
+          <code id="shareUrl"></code>
+          <button class="linkbtn" id="copyUrl" type="button">Copy</button>
+        </div>
+        <label class="iprow">Network
+          <select id="ipSelect"></select>
+        </label>
+      </section>
+    </main>
+
+    <footer>LocalDrop — files never leave your Wi-Fi.</footer>
+  </div>
+
+  <!-- Photo / video viewer -->
+  <dialog id="viewer" class="viewer" aria-labelledby="viewerName">
+    <div class="viewerbar">
+      <button class="btn" id="viewerClose" type="button">Close</button>
+      <span id="viewerName" class="viewername"></span>
+      <a class="btn primary" id="viewerSave">Save</a>
+    </div>
+    <div id="viewerBody" class="viewerbody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer onerror="window.__noQR=1"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
