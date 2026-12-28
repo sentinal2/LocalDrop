@@ -1,8 +1,34 @@
-# LocalDrop
+<p align="center"><img src="public/icon.png" width="96" alt="LocalDrop icon"></p>
+<h1 align="center">LocalDrop</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-1.0-0078D4" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0078D4" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/iPhone%20%C2%B7%20iPad-Safari-555555?logo=apple&logoColor=white" alt="iPhone and iPad, in Safari">
+  <img src="https://img.shields.io/badge/C%23%20%C2%B7%20JavaScript-3178C6" alt="C# and JavaScript">
+  <br>
+  <img src="https://img.shields.io/badge/size-~300%20KB-4C9A2A" alt="About 300 KB">
+  <img src="https://img.shields.io/badge/install-not%20needed-7B3FE4" alt="No install needed">
+  <img src="https://img.shields.io/badge/no%20account-files%20stay%20on%20your%20Wi--Fi-FF69B4" alt="No account, files stay on your Wi-Fi">
+</p>
 
 Share images, videos, and files between your Windows PC and your iPhone/iPad
 over your own Wi-Fi — like AirDrop, but for Windows. No cables, no cloud, no
 App Store: your Apple devices connect through Safari.
+
+## Screenshots
+
+**On the PC**
+
+<img src="docs/pc.png" width="820" alt="LocalDrop on the PC: send files, shared clipboard, shared folder, and the QR code on the right">
+
+**On the phone**
+
+<p>
+  <img src="docs/phone.png" width="300" alt="LocalDrop on a phone">
+  &nbsp;
+  <img src="docs/phone-viewer.png" width="300" alt="Viewing a video on the phone, with Close and Save buttons">
+</p>
 
 ## The app: `LocalDrop.exe`
 
